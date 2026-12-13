@@ -6,13 +6,22 @@ import '../app_styles.dart';
 import '../widgets/common.dart';
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+  const SearchScreen({
+    super.key,
+    required this.controller,
+    required this.selected,
+    required this.onChanged,
+  });
+  final ScrollController controller;
+  final int selected;
+  final ValueChanged<int> onChanged;
+
   @override
   State<SearchScreen> createState() => _SearchScreenState();
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  int selected = 0;
+  bool get searchingFlights => widget.selected == 0;
   final departure = TextEditingController();
   final arrival = TextEditingController();
   final destination = TextEditingController();
@@ -28,8 +37,8 @@ class _SearchScreenState extends State<SearchScreen> {
     FocusScope.of(context).unfocus();
     Navigator.pushNamed(
       context,
-      selected == 0 ? AppRoutes.allTickets : AppRoutes.allHotels,
-      arguments: selected == 0
+      searchingFlights ? AppRoutes.allTickets : AppRoutes.allHotels,
+      arguments: searchingFlights
           ? '${departure.text.trim()}|${arrival.text.trim()}'
           : destination.text.trim(),
     );
@@ -38,6 +47,7 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) => ListView(
     key: const PageStorageKey('search-scroll'),
+    controller: widget.controller,
     padding: const EdgeInsets.fromLTRB(20, 28, 20, 28),
     children: [
       const Text(
@@ -52,11 +62,11 @@ class _SearchScreenState extends State<SearchScreen> {
       const SizedBox(height: 26),
       AppTicketTabs(
         labels: const ['Airline tickets', 'Hotels'],
-        selected: selected,
-        onChanged: (index) => setState(() => selected = index),
+        selected: widget.selected,
+        onChanged: widget.onChanged,
       ),
       const SizedBox(height: 24),
-      if (selected == 0) ...[
+      if (searchingFlights) ...[
         _AppTextIcon(
           controller: departure,
           label: 'Departure',
@@ -87,7 +97,7 @@ class _SearchScreenState extends State<SearchScreen> {
             borderRadius: BorderRadius.circular(12),
           ),
         ),
-        child: Text(selected == 0 ? 'Find tickets' : 'Find hotels'),
+        child: Text(searchingFlights ? 'Find tickets' : 'Find hotels'),
       ),
       const SizedBox(height: 24),
       AppDoubleText(

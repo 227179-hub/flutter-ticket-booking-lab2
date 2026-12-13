@@ -13,6 +13,23 @@ class BottomNavBar extends StatefulWidget {
 
 class _BottomNavBarState extends State<BottomNavBar> {
   int selectedIndex = 0;
+  int searchTab = 0;
+  final searchScroll = ScrollController();
+
+  void openFlightSearch() {
+    if (searchScroll.hasClients) searchScroll.jumpTo(0);
+    setState(() {
+      selectedIndex = 1;
+      searchTab = 0;
+    });
+  }
+
+  @override
+  void dispose() {
+    searchScroll.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -21,11 +38,15 @@ class _BottomNavBarState extends State<BottomNavBar> {
           constraints: const BoxConstraints(maxWidth: 760),
           child: IndexedStack(
             index: selectedIndex,
-            children: const [
-              HomeScreen(),
-              SearchScreen(),
-              TicketsTab(),
-              _ProfileScreen(),
+            children: [
+              HomeScreen(onSearchFlights: openFlightSearch),
+              SearchScreen(
+                controller: searchScroll,
+                selected: searchTab,
+                onChanged: (index) => setState(() => searchTab = index),
+              ),
+              const TicketsTab(),
+              const _ProfileScreen(),
             ],
           ),
         ),

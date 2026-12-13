@@ -1,10 +1,13 @@
-# Sky Tickets Flutter Lab 3
+# Sky Tickets | Flutter Labs 2 and 3
 
-Student: Zhang Jiaqian
-Course: SSW3401 Mobile Application Development
-Lab: Understanding Advanced Flutter GUI Continue
+Zhang Jiaqian · SSW3401 Mobile Application Development
 
-This project continues the existing Lab 2 app and follows the assigned dbestech course from 03:03:00 to the end. The original Dart package name and Android application ID are retained so this remains an update of the same project.
+| Source code | What to try |
+| --- | --- |
+| [Lab 2 · Basic Flutter GUI](https://github.com/227179-hub/flutter-ticket-booking-lab2/tree/lab2) | Check the home layout and local image, then switch between the bottom navigation tabs. |
+| [Lab 3 · Advanced Flutter GUI](https://github.com/227179-hub/flutter-ticket-booking-lab2/tree/lab3) | Search for flights, open a ticket, browse the hotel grid and expand a hotel description. |
+
+The default branch (`main`) contains the latest version. The instructions below cover Lab 3, which builds on Lab 2 and follows the assigned course from 03:03:00 to the end.
 
 ## Run
 
@@ -17,7 +20,8 @@ Flutter SDK used for validation: 3.47.5, Dart 3.13.4. The app has no third-party
 
 ## Features
 
-- Home screen with search entry, horizontally scrolling flight cards and hotel cards.
+- On Home, tap **Search flights** to open the flight form in the Search tab. Tap **View all** beside Upcoming Flights to browse all tickets.
+- Flight and hotel cards scroll horizontally. Switching tabs preserves the search fields.
 - Blue and orange reusable ticket cards with notches, dynamically spaced dashes and a rotated aircraft icon.
 - Local List and Map records rendered into cards, lists and a hotel grid.
 - Named routes for all tickets, selected ticket details, all hotels and selected hotel details.
@@ -75,7 +79,6 @@ flutter build apk --debug
 
 Assigned course: https://www.youtube.com/watch?v=DsTMhjaRQws
 Author's course page: https://www.dbestech.com/tutorials/flutter-ticket-booking-app
-Lab 2 repository: https://github.com/227179-hub/flutter-ticket-booking-lab2
 
 The original Lab 2 aircraft image is retained. The author's linked image archive was unavailable, so the hotel sample images use these Unsplash photographs:
 
@@ -88,8 +91,6 @@ Unsplash licence: https://unsplash.com/license
 
 ## Validation results
 
-- Dart static analysis: no issues found.
-- Flutter widget tests: 8 passed.
-- Flutter release web build: passed.
-- Browser walkthrough: flight lists, selected ticket details, hotel grid and details, expandable description, scrolling app bar, flight search and ticket tabs verified at 390 by 844 pixels.
-- Android APK: not produced in this execution environment. Gradle 9.3.1 rejects its included Flutter build directory because Java reports the directory as non-writable, even though ordinary workspace writes succeed. The Android platform source is retained for building in the normal local development environment.
+- `flutter analyze` reported no issues.
+- All 9 widget tests passed, including the flight search shortcut and the separate ticket list action.
+- `flutter build apk --debug` built the Android debug APK at `build/app/outputs/flutter-apk/app-debug.apk`.

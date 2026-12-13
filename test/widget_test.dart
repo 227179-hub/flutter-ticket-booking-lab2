@@ -26,6 +26,39 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'home flight shortcut reopens the flight form after hotel search',
+    (tester) async {
+      await tester.pumpWidget(const TicketBookingApp());
+      await tester.tap(find.text('Search flights'));
+      await tester.pumpAndSettle();
+      expect(find.text('Find tickets'), findsOneWidget);
+      expect(find.text('All tickets'), findsNothing);
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Departure'),
+        'NYC',
+      );
+      await tester.tap(find.text('Hotels'));
+      await tester.pumpAndSettle();
+      expect(find.text('Find hotels'), findsOneWidget);
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Home'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Search flights'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<BottomNavigationBar>(find.byType(BottomNavigationBar))
+            .currentIndex,
+        1,
+      );
+      expect(find.text('Airline tickets').hitTestable(), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'NYC'), findsOneWidget);
+      expect(find.text('Find tickets'), findsOneWidget);
+    },
+  );
+
   testWidgets('filtered ticket opens the original selected record', (
     tester,
   ) async {

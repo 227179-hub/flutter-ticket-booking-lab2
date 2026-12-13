@@ -11,7 +11,9 @@ import '../widgets/hotel_view.dart';
 import '../widgets/ticket_view.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.onSearchFlights});
+  final VoidCallback onSearchFlights;
+
   @override
   Widget build(BuildContext context) => ListView(
     key: const PageStorageKey('home-scroll'),
@@ -48,7 +50,7 @@ class HomeScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          onTap: () => Navigator.pushNamed(context, AppRoutes.allTickets),
+          onTap: onSearchFlights,
           child: const Padding(
             padding: EdgeInsets.all(14),
             child: Row(
